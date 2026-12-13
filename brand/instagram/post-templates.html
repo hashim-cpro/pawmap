@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PawMap · Reusable post templates</title>
+<link rel="stylesheet" href="../social.css" />
+<style>
+  .photo { border: 7px dashed var(--pm-teal-600); border-radius: 40px 48px 36px 46px / 46px 36px 48px 40px; background: var(--pm-teal-50); display: grid; place-items: center; color: var(--pm-teal-400); font: 700 34px/1.2 var(--pm-font-body); text-align: center; }
+  .tag { position: absolute; top: -26px; left: 30px; font: 800 28px/1 var(--pm-font-body); padding: 14px 24px; border-radius: 999px; border: 4px solid var(--pm-teal-600); }
+  .logo-pill { background: var(--pm-cream); border-radius: 999px; padding: 10px 26px; border: 5px solid var(--pm-teal-900); }
+  .logo-pill img { display: block; height: 58px; }
+</style>
+</head>
+<body>
+<!--ICONS-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- PawMap line icons: 24×24, stroke = currentColor, 2px round strokes.
+       Use: <svg class="pm-icon"><use href="assets/pawmap-icons.svg#paw"/></svg> -->
+  <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="6.2" cy="10" rx="1.9" ry="2.4" transform="rotate(-18 6.2 10)"/><ellipse cx="9.6" cy="5.6" rx="1.9" ry="2.5" transform="rotate(-6 9.6 5.6)"/><ellipse cx="14.4" cy="5.6" rx="1.9" ry="2.5" transform="rotate(6 14.4 5.6)"/><ellipse cx="17.8" cy="10" rx="1.9" ry="2.4" transform="rotate(18 17.8 10)"/><path d="M12 11.6c-1.9 0-3 1.9-4.3 3.4-1.5 1.7-1.6 4.4.9 4.9 1.4.3 2.3-.8 3.4-.8s2 1.1 3.4.8c2.5-.5 2.4-3.2.9-4.9-1.3-1.5-2.4-3.4-4.3-3.4z"/></symbol>
+  <symbol id="paw-pin" viewBox="0 0 24 24"><path d="M12 22s-7.5-5.6-7.5-12a7.5 7.5 0 0 1 15 0c0 6.4-7.5 12-7.5 12z"/><circle cx="9.3" cy="7.6" r=".9"/><circle cx="14.7" cy="7.6" r=".9"/><path d="M12 10.2c-1.4 0-2.6 1.5-2.6 2.6 0 .9.8 1.2 1.4 1.1.5-.1.8-.4 1.2-.4s.7.3 1.2.4c.6.1 1.4-.2 1.4-1.1 0-1.1-1.2-2.6-2.6-2.6z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-5.8-7-11.5a7 7 0 0 1 14 0c0 5.7-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+  <symbol id="dog" viewBox="0 0 24 24"><path d="M7 9.2C7 6.6 9.2 5 12 5s5 1.6 5 4.2v5.6c0 2.7-2.3 4.7-5 4.7s-5-2-5-4.7z"/><path d="M7.2 7.6 4 7c-.8 2.6-.3 5.2 1.6 6.8L7 12.6M16.8 7.6 20 7c.8 2.6.3 5.2-1.6 6.8L17 12.6"/><path d="M10 11h.01M14 11h.01"/><path d="M11 14.3h2l-1 1.2z"/></symbol>
+  <symbol id="cat" viewBox="0 0 24 24"><path d="M5.5 9V3.8L9.3 7h5.4l3.8-3.2V9c.9 1.2 1.5 2.6 1.5 4 0 4-3.6 6.6-8 6.6S4 17 4 13c0-1.4.6-2.8 1.5-4z"/><path d="M9.5 12.2h.01M14.5 12.2h.01"/><path d="M11 15h2l-1 1.1z"/><path d="M2.5 14.5 6 15M2.8 17.4 6 16.4M21.5 14.5 18 15M21.2 17.4 18 16.4"/></symbol>
+  <symbol id="bird" viewBox="0 0 24 24"><path d="M16 7.2h.01"/><path d="M3.5 18.5c6.5.5 11.5-1.8 13.4-6.4l.6-2.1 3-1.5-2.4-1.9A4 4 0 0 0 11 7.5v3.3z"/><path d="m9 13.5-2 6M12.5 15l-1 4.5"/></symbol>
+  <symbol id="bone" viewBox="0 0 24 24"><path d="M7.6 9.8h8.8a2.4 2.4 0 1 1 2.6 2.2 2.4 2.4 0 1 1-2.6 2.2H7.6A2.4 2.4 0 1 1 5 12a2.4 2.4 0 1 1 2.6-2.2z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.7-4.7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3.5 8.8A1.8 1.8 0 0 1 5.3 7h2.4l1.6-2.2h5.4L16.3 7h2.4a1.8 1.8 0 0 1 1.8 1.8v8.4a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><circle cx="12" cy="12.8" r="3.3"/></symbol>
+  <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.8-3.6 3.7-5.8 7.2-5.8s6.4 2.2 7.2 5.8"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.3A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 4.6a2 2 0 0 1 3.4 0l7.2 12.5a2 2 0 0 1-1.7 3H4.8a2 2 0 0 1-1.7-3z"/><path d="M12 10v3.5M12 16.8h.01"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="whoosh" viewBox="0 0 24 24"><path d="M4 20 13 11M9 21l11-11M16 21l5-5"/></symbol>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Extra PawMap line icons for social and deck use. Same rules as
+       frontend/assets/pawmap-icons.svg: 24×24, 2px round strokes, currentColor. -->
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></symbol>
+  <symbol id="building" viewBox="0 0 24 24"><path d="M3.5 20.5h17M5 20.5V10M19 20.5V10M3.5 10 12 4l8.5 6z"/><path d="M9 20.5v-6h6v6M8.5 10.5h.01M15.5 10.5h.01"/></symbol>
+  <symbol id="syringe" viewBox="0 0 24 24"><path d="m17 3 4 4M19 5l-4 4M14 6l4 4-8.5 8.5H5.5v-4z"/><path d="M3 21l2.5-2.5M9.5 10.5l2 2M12 8l2 2"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.7-3.2 3.1-5 6-5s5.3 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.4.1 4 1.6 4.5 4.4"/></symbol>
+  <symbol id="megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1.5 1.5 0 0 0 1.5 1.5H7l9 4.5V4L7 8.5H5.5A1.5 1.5 0 0 0 4 10z"/><path d="M8 15.5 9.5 21M19.5 9.5c1 .7 1 4.3 0 5"/></symbol>
+  <symbol id="hospital" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+  <symbol id="eye-off" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17"/><path d="M10 6.2A9.6 9.6 0 0 1 12 6c5.5 0 9 6 9 6a16 16 0 0 1-2.7 3.4M6.5 7.6C4.4 9.1 3 12 3 12s3.5 6 9 6c1.5 0 2.9-.4 4.1-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.6 2.6M15.8 15.8l2.6 2.6M5.6 18.4l2.6-2.6M15.8 8.2l2.6-2.6"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="6" r="2.3"/><path d="M8.3 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.7"/></symbol>
+</svg>
+<!--/ICONS-->
+<div class="gallery">
+
+<!-- 1 · Before / after rescue -->
+<section class="canvas">
+  <div class="frame-top"><img src="../../frontend/assets/logo.svg" alt="PawMap"><span class="chip on" style="font-size:28px">Rescued</span></div>
+  <h2 class="h2" style="margin-bottom:56px">From a report to <span class="mark">recovery</span>.</h2>
+  <div class="row" style="--g:36px; align-items:stretch; height:640px">
+    <div class="grow" style="position:relative"><span class="tag" style="background:var(--pm-coral-100)">Day 1</span><div class="photo" style="height:100%">[ before photo ]</div></div>
+    <div class="grow" style="position:relative"><span class="tag" style="background:var(--pm-mint-100)">Day 10</span><div class="photo" style="height:100%; border-color:var(--pm-mint-700)">[ after photo ]</div></div>
+  </div>
+  <p class="body-sm" style="margin-top:44px">[Name] was reported limping in [area]. [NGO] treated her the same day.</p>
+  <div class="frame-foot"><span>@pawmap</span><span style="font-family:var(--pm-font-note); font-size:44px">thank you, [reporter or "neighbours"]</span></div>
+</section>
+
+<!-- 2 · Did you know (fact) -->
+<section class="canvas teal">
+  <div class="frame-top"><div class="logo-pill"><img src="../../frontend/assets/logo.svg" alt="PawMap"></div><span class="chip sun" style="font-size:28px">Did you know?</span></div>
+  <div class="stack grow" style="justify-content:center; --g:44px">
+    <div class="blob" style="--b:180px; --bg:var(--pm-sun-300)"><svg class="ico" style="--s:96px"><use href="#bone"/></svg></div>
+    <h2 class="h1">A notch in a dog's ear means it's <span class="sticker-text">vaccinated</span> and neutered.</h2>
+    <p class="body" style="color:#d8ecec">[One or two sentences of explanation. Keep it under 30 words.]</p>
+  </div>
+  <p class="src" style="position:absolute; bottom:136px; left:88px">Source: [name the source]</p>
+  <div class="frame-foot"><span>@pawmap</span><span class="swipe">save it <svg class="ico" style="--s:44px"><use href="#heart"/></svg></span></div>
+</section>
+
+<!-- 3 · Big number / milestone -->
+<section class="canvas sun">
+  <div class="frame-top"><img src="../../frontend/assets/logo.svg" alt="PawMap"><span class="chip" style="font-size:28px">This month</span></div>
+  <div class="stack grow center" style="--g:30px">
+    <p class="kicker" style="color:var(--pm-teal-800)">[City] · [Month]</p>
+    <div style="font:700 300px/0.9 var(--pm-font-display); color:var(--pm-teal-600)">[128]</div>
+    <p class="h2">animals helped by your reports</p>
+    <div class="row" style="--g:22px; margin-top:30px; justify-content:center; flex-wrap:wrap">
+      <span class="chip">[N] treated</span><span class="chip">[N] vaccinated</span><span class="chip">[N] neutered</span>
+    </div>
+  </div>
+  <div class="frame-foot"><span>@pawmap</span><span style="font-family:var(--pm-font-note); font-size:44px">safer streets, together</span></div>
+</section>
+
+</div>
+<script src="../render-helper.js"></script>
+</body>
+</html>
