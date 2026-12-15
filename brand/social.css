@@ -1,0 +1,282 @@
+/* PawMap social kit: shared styles for Instagram slides, story frames and
+   profile assets. Built on the app's design tokens so social posts match
+   the product. Every canvas is a fixed-size .canvas element (1080 wide). */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400;600;700;800;900&display=swap");
+@import url("../frontend/css/pawmap-tokens.css");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d9d9d9; }
+body {
+  font-family: var(--pm-font-body);
+  color: var(--pm-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Gallery view (open the file in a browser) vs. render view (?s=N) */
+.gallery { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+.gallery .canvas { box-shadow: 0 10px 40px rgb(0 0 0 / 0.2); }
+body.render .gallery { padding: 0; gap: 0; }
+body.render .canvas { display: none; box-shadow: none; }
+body.render .canvas.on { display: flex; }
+
+.canvas {
+  --w: 1080px;
+  --h: 1350px;
+  --line: 6px;                 /* sticker outline at social scale */
+  width: var(--w);
+  height: var(--h);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 170px 88px 160px;
+  background: var(--pm-cream);
+  flex-shrink: 0;
+}
+.canvas.square { --h: 1080px; }
+.canvas.story { --h: 1920px; }
+.canvas.teal { background: var(--pm-teal-600); color: var(--pm-cream); }
+.canvas.pink { background: var(--pm-pink-400); }
+.canvas.sun { background: var(--pm-sun-300); }
+
+/* Subtle map-grid texture: streets for a map brand */
+.canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid, rgb(5 97 110 / 0.06)) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid, rgb(5 97 110 / 0.06)) 2px, transparent 2px);
+  background-size: 90px 90px;
+  pointer-events: none;
+}
+.canvas.teal::before { --grid: rgb(255 248 239 / 0.05); }
+.canvas > * { position: relative; }
+
+/* ---- Type ------------------------------------------------------------- */
+.kicker {
+  font: 800 30px/1 var(--pm-font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pm-teal-600);
+  margin-bottom: 28px;
+}
+.teal .kicker { color: var(--pm-sun-300); }
+
+.display {
+  font: 700 128px/0.98 var(--pm-font-display);
+  letter-spacing: -0.02em;
+}
+.h1 { font: 700 104px/1.02 var(--pm-font-display); letter-spacing: -0.015em; }
+.h2 { font: 700 80px/1.05 var(--pm-font-display); letter-spacing: -0.01em; }
+.h3 { font: 600 52px/1.15 var(--pm-font-display); }
+.body { font: 600 40px/1.4 var(--pm-font-body); }
+.body-sm { font: 600 32px/1.4 var(--pm-font-body); }
+.muted { color: var(--pm-text-muted); }
+.teal .muted { color: #b5d6d8; }
+.note {
+  font: 700 50px/1.1 var(--pm-font-note);
+  color: var(--pm-pink-600);
+}
+.teal .note { color: var(--pm-sun-300); }
+.ink { color: var(--pm-ink); }
+.pink-t { color: var(--pm-pink-600); }
+.teal-t { color: var(--pm-teal-600); }
+.sun-t { color: var(--pm-sun-300); }
+
+/* Sunset sticker text, as in the logo: banded fill + teal outline */
+.sticker-text {
+  background: var(--pm-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(5px 0 0 var(--pm-teal-600)) drop-shadow(-5px 0 0 var(--pm-teal-600))
+    drop-shadow(0 5px 0 var(--pm-teal-600)) drop-shadow(0 -5px 0 var(--pm-teal-600))
+    drop-shadow(0 9px 0 var(--pm-teal-600));
+}
+.teal .sticker-text {
+  filter: drop-shadow(5px 0 0 var(--pm-teal-900)) drop-shadow(-5px 0 0 var(--pm-teal-900))
+    drop-shadow(0 5px 0 var(--pm-teal-900)) drop-shadow(0 -5px 0 var(--pm-teal-900))
+    drop-shadow(0 9px 0 var(--pm-teal-900));
+}
+.wobble { display: inline-block; white-space: nowrap; }
+.wobble > span { display: inline-block; }
+.wobble.sticker-text { background: none; }
+.wobble.sticker-text > span {
+  background: var(--pm-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wobble > span:nth-child(4n + 1) { transform: translateY(0.02em) rotate(-4deg); }
+.wobble > span:nth-child(4n + 2) { transform: translateY(-0.05em) rotate(3deg); }
+.wobble > span:nth-child(4n + 3) { transform: translateY(0.04em) rotate(-2deg); }
+.wobble > span:nth-child(4n + 4) { transform: translateY(-0.03em) rotate(5deg); }
+
+/* Highlighter band behind a word */
+.mark {
+  background: linear-gradient(transparent 58%, var(--pm-sun-300) 58% 92%, transparent 92%);
+  padding: 0 6px;
+}
+.teal .mark {
+  background: linear-gradient(transparent 58%, var(--pm-pink-600) 58% 92%, transparent 92%);
+}
+
+/* ---- Sticker surfaces ------------------------------------------------- */
+/* compact card for dense slides */
+.card.tight { padding: 28px 40px; }
+.card {
+  background: var(--pm-paper);
+  color: var(--pm-ink);
+  border: var(--line) solid var(--pm-teal-600);
+  border-radius: 40px 48px 36px 46px / 46px 36px 48px 40px;
+  box-shadow: 0 12px 0 0 var(--pm-teal-600);
+  padding: 40px 44px;
+}
+.teal .card { border-color: var(--pm-teal-900); box-shadow: 0 12px 0 0 var(--pm-teal-900); }
+.card.pink { background: var(--pm-pink-100); }
+.card.sun { background: var(--pm-sun-100); }
+.card.mint { background: var(--pm-mint-100); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font: 800 32px/1 var(--pm-font-body);
+  padding: 18px 28px;
+  border-radius: 999px;
+  border: 4px solid var(--pm-teal-600);
+  background: var(--pm-paper);
+  color: var(--pm-ink);
+}
+.chip.on { background: var(--pm-pink-400); }
+.chip.sun { background: var(--pm-sun-300); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font: 700 44px/1 var(--pm-font-display);
+  padding: 34px 56px;
+  border-radius: 999px;
+  border: var(--line) solid var(--pm-teal-600);
+  box-shadow: 0 10px 0 0 var(--pm-teal-600);
+  background: var(--pm-sunset);
+  color: var(--pm-ink);
+}
+.teal .btn { border-color: var(--pm-teal-900); box-shadow: 0 10px 0 0 var(--pm-teal-900); }
+
+.ico {
+  width: var(--s, 56px);
+  height: var(--s, 56px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.ico.solid-dots ellipse, .ico.solid-dots circle { fill: currentColor; }
+.blob {
+  display: grid;
+  place-items: center;
+  width: var(--b, 120px);
+  height: var(--b, 120px);
+  border-radius: var(--pm-radius-blob);
+  border: 5px solid var(--pm-teal-600);
+  background: var(--bg, var(--pm-sun-300));
+  color: var(--pm-teal-600);
+  flex-shrink: 0;
+}
+
+/* Doodles scattered in the background */
+.doodle {
+  position: absolute;
+  color: var(--dc, rgb(5 97 110 / 0.16));
+  pointer-events: none;
+}
+.teal .doodle { --dc: rgb(255 248 239 / 0.12); }
+
+/* Progress meter: the Safe Streets bar, in sunset bands */
+.meter {
+  height: 64px;
+  border: 5px solid var(--pm-teal-600);
+  border-radius: 999px;
+  background: var(--pm-teal-50);
+  overflow: hidden;
+  position: relative;
+}
+.meter > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--v, 50%);
+  background: var(--pm-sunset-x);
+  border-right: 5px solid var(--pm-teal-600);
+}
+.meter > b {
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  left: 70%;
+  width: 6px;
+  background: var(--pm-ink);
+  border-radius: 3px;
+}
+
+/* ---- Frame: header logo, footer handle + page dots + swipe ------------ */
+.frame-top {
+  position: absolute !important;
+  top: 52px;
+  left: 88px;
+  right: 88px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.frame-top img { height: 66px; }
+.frame-top .count {
+  font: 800 28px/1 var(--pm-font-body);
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 4px solid currentColor;
+  color: var(--pm-teal-600);
+}
+.teal .frame-top .count { color: var(--pm-sun-300); }
+.frame-foot {
+  position: absolute !important;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  padding: 0 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 800 30px/1 var(--pm-font-body);
+  color: var(--pm-teal-600);
+  border-top: var(--line) solid var(--pm-teal-600);
+  background: var(--pm-paper);
+}
+.teal .frame-foot { background: var(--pm-teal-800); color: var(--pm-cream); border-color: var(--pm-teal-900); }
+.frame-foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--line) - 18px);
+  height: 18px;
+  background: var(--pm-sunset-x);
+}
+.swipe { display: flex; align-items: center; gap: 12px; font-family: var(--pm-font-note); font-size: 44px; font-weight: 700; }
+.src {
+  font: 600 22px/1.35 var(--pm-font-body);
+  color: var(--pm-text-muted);
+  max-width: 820px;
+}
+.teal .src { color: #9fc3c6; }
+
+.stack { display: flex; flex-direction: column; gap: var(--g, 32px); }
+.row { display: flex; align-items: center; gap: var(--g, 28px); }
+.grow { flex: 1; }
+.center { align-items: center; text-align: center; justify-content: center; }

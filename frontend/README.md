@@ -11,6 +11,19 @@ This folder contains the vanilla HTML, CSS, and JavaScript UI for PawMap. There 
 - `js/ui.js` - Dialog logic, form handling, media preview generation, and submit requests.
 - `js/map.js` - Leaflet map setup, report rendering, custom marker icons, circles, and popup content.
 
+## Design System
+
+The visual language comes from the logo (teal sticker outline, banded pink→sunshine wordmark, hopping letters, line-drawn animal doodles, paw-in-a-pin mark). Open `styleguide.html` to browse it live.
+
+- `css/pawmap-tokens.css` - Colours, sunset bands, fluid type, spacing, radii, shadows, motion, and the `data-theme="night"` theme.
+- `css/pawmap-components.css` - `pm-` prefixed components: buttons, FAB, fields, incident picker, chips, cards, nav + mobile tab bar, map search, HUD, markers, bottom sheet / modal, alerts, toast, progress, empty state.
+- `assets/pawmap-icons.svg` - Line icon sprite (`<svg class="pm-icon"><use href="assets/pawmap-icons.svg#paw"/></svg>`).
+- `css/pawmap-motion.css` + `js/pawmap-motion.js` - Motion: the loading screen, loaders (paw trail, hopping dots, bouncing pin, rolling bands, skeletons), pin drops, celebrations and confetti, paw stamps on taps, the day/night switch, page wipes and more. `PawMotion.*` triggers them; everything calms down under "reduce motion".
+
+To use it on a page, load the Fredoka + Nunito Google Fonts, then `pawmap-tokens.css`, `pawmap-components.css` and `pawmap-motion.css`, add `<script src="js/pawmap-motion.js"></script>` in `<head>`, and add `class="pm-root"` to `<body>`. Add `data-pm-splash` to `<html>` for the loading screen.
+
+Themes: by day Sunbeam yellow leads and Bubblegum pink supports; `data-theme="night"` on `<html>` switches to the teal night canvas where pink and Night-sky aqua lead and the bands become "dusk" (pink → aqua). Components use the `--pm-accent`, `--pm-accent-2` and `--pm-signature` roles, never raw colours, so they follow the theme automatically. The classes are prefixed, so they don't clash with the older `main.css` / `map.css` while pages are migrated.
+
 ## How The Map Script Works
 
 `js/map.js` is the important file for the visible map behavior:

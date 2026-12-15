@@ -1,0 +1,350 @@
+/* ==========================================================================
+   PawMap Design Tokens
+   --------------------------------------------------------------------------
+   Every value here is derived from the PawMap logo (assets/logo.svg):
+
+   • Sticker teal  #05616E  – the die-cut outline that wraps the whole logo
+   • Bubblegum     #FF83D1  – top of the wordmark and paw
+   • Sunbeam       #FDCD7B  – bottom of the wordmark and paw
+   • Sunset bands  – the logo blends pink → yellow in HARD steps, not a smooth
+                     gradient (pink layered over yellow at 75 / 50 / 25 %).
+                     Those three in-between bands are reproduced exactly below.
+
+   Theme accents:
+   • Day   – Sunbeam leads (primary actions, selection), Bubblegum supports.
+   • Night – Bubblegum + Night-sky aqua lead, on the logo's teal as canvas.
+             The banded gradient becomes "dusk": pink → lavender → aqua.
+
+   Load order:  pawmap-tokens.css  →  pawmap-components.css  →  page css
+   Fonts:       Fredoka (display) + Nunito (UI/body) from Google Fonts,
+                Caveat (hand-written notes) from assets/.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/Caveat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Brand primitives ------------------------------------------------ */
+  --pm-teal-50: #e6f4f4;
+  --pm-teal-100: #c6e6e7;
+  --pm-teal-200: #93cfd2;
+  --pm-teal-300: #57afb5;
+  --pm-teal-400: #2a8f97;
+  --pm-teal-500: #0b7480;
+  --pm-teal-600: #05616e; /* logo outline */
+  --pm-teal-700: #044f5a;
+  --pm-teal-800: #033d46;
+  --pm-teal-900: #022b32;
+  --pm-teal-950: #011c21;
+
+  --pm-pink-50: #fff0f9;
+  --pm-pink-100: #ffddf1;
+  --pm-pink-200: #ffbfe5;
+  --pm-pink-300: #ffa1da;
+  --pm-pink-400: #ff83d1; /* logo pink */
+  --pm-pink-500: #f25dbc;
+  --pm-pink-600: #d63a9e;
+  --pm-pink-700: #a8237a;
+  --pm-pink-800: #7d185a;
+
+  --pm-sun-50: #fff9ec;
+  --pm-sun-100: #fff0d2;
+  --pm-sun-200: #fee3ab;
+  --pm-sun-300: #fdcd7b; /* logo yellow */
+  --pm-sun-400: #f9b54b;
+  --pm-sun-500: #ee9a24;
+  --pm-sun-600: #c97a12;
+  --pm-sun-700: #8a5209;
+
+  /* The four hard-stop bands between pink and yellow (from the logo masks) */
+  --pm-band-1: #ff83d1; /* 100 % pink        */
+  --pm-band-2: #fe95bb; /*  75 % pink / sun  */
+  --pm-band-3: #fea8a6; /*  50 %             */
+  --pm-band-4: #feba90; /*  25 %             */
+  --pm-band-5: #fdcd7b; /*   0 % pink = sun  */
+
+  /* Night-sky aqua: a brighter sibling of the logo teal for dark mode */
+  --pm-aqua-100: #d3f5f7;
+  --pm-aqua-300: #7adce3;
+  --pm-aqua-400: #3fc6d1;
+  --pm-aqua-700: #0e7c86;
+
+  /* Dusk bands: pink laid over aqua at 100 / 75 / 50 / 25 / 0 % */
+  --pm-dusk-1: #ff83d1;
+  --pm-dusk-2: #de99d6;
+  --pm-dusk-3: #bdb0da;
+  --pm-dusk-4: #9bc6de;
+  --pm-dusk-5: #7adce3;
+
+  --pm-cream: #fff8ef;
+  --pm-paper: #ffffff;
+  --pm-ink: #0b2e33;
+
+  /* Report-status hues (lost / found / sighting / injured) */
+  --pm-mint-100: #ddf5ea;
+  --pm-mint-400: #5fd3a5;
+  --pm-mint-700: #1d7a55;
+  --pm-coral-100: #ffe3df;
+  --pm-coral-400: #ff7b6b;
+  --pm-coral-700: #b3261e;
+
+  /* ---- Semantic colours (light / "day" theme) -------------------------- */
+  --pm-bg: var(--pm-cream);
+  --pm-surface: var(--pm-paper);
+  --pm-surface-sunk: var(--pm-teal-50);
+  --pm-text: var(--pm-ink);
+  --pm-text-muted: #4a6a6e;
+  --pm-text-on-brand: var(--pm-ink); /* ink on pink or sun */
+  --pm-text-on-teal: var(--pm-cream);
+  --pm-outline: var(--pm-teal-600); /* the sticker border */
+  --pm-outline-soft: var(--pm-teal-200);
+  --pm-focus: var(--pm-pink-600);
+  --pm-link: var(--pm-teal-700);
+  --pm-link-mark: var(--pm-sun-300); /* highlighter underline */
+
+  /* Accent roles – these are what flip between day and night */
+  --pm-accent: var(--pm-sun-300); /* main action fill, selection */
+  --pm-accent-hover: var(--pm-sun-200);
+  --pm-accent-soft: var(--pm-sun-100); /* selected rows, tints */
+  --pm-accent-wash: var(--pm-sun-50); /* hover washes */
+  --pm-accent-strong: var(--pm-sun-700); /* text-safe accent */
+  --pm-accent-on: var(--pm-ink); /* text placed on the accent */
+  --pm-accent-2: var(--pm-pink-400); /* supporting accent */
+  --pm-accent-2-hover: var(--pm-pink-300);
+  --pm-accent-2-soft: var(--pm-pink-100);
+  --pm-accent-2-strong: var(--pm-pink-700);
+  --pm-icon-accent: var(--pm-teal-600);
+  --pm-input-focus: var(--pm-sun-600);
+  --pm-input-ring: rgb(253 205 123 / 0.55);
+
+  --pm-nav-bg: var(--pm-teal-600);
+  --pm-nav-edge: var(--pm-teal-800);
+
+  /* Kept for compatibility: primary = accent, secondary = accent-2 */
+  --pm-primary: var(--pm-accent);
+  --pm-primary-hover: var(--pm-accent-hover);
+  --pm-secondary: var(--pm-accent-2);
+  --pm-secondary-hover: var(--pm-accent-2-hover);
+  --pm-tertiary: var(--pm-teal-600);
+  --pm-tertiary-hover: var(--pm-teal-500);
+
+  --pm-status-lost-bg: var(--pm-pink-100);
+  --pm-status-lost-fg: var(--pm-pink-700);
+  --pm-status-lost-solid: var(--pm-pink-400);
+  --pm-status-found-bg: var(--pm-mint-100);
+  --pm-status-found-fg: var(--pm-mint-700);
+  --pm-status-found-solid: var(--pm-mint-400);
+  --pm-status-sighting-bg: var(--pm-sun-100);
+  --pm-status-sighting-fg: var(--pm-sun-700);
+  --pm-status-sighting-solid: var(--pm-sun-300);
+  --pm-status-injured-bg: var(--pm-coral-100);
+  --pm-status-injured-fg: var(--pm-coral-700);
+  --pm-status-injured-solid: var(--pm-coral-400);
+
+  /* ---- Signature gradients --------------------------------------------- */
+  /* Hard-banded "sunset" exactly like the wordmark: pink dominates the top. */
+  --pm-sunset: linear-gradient(
+    180deg,
+    var(--pm-band-1) 0 46%,
+    var(--pm-band-2) 46% 56%,
+    var(--pm-band-3) 56% 66%,
+    var(--pm-band-4) 66% 76%,
+    var(--pm-band-5) 76% 100%
+  );
+  --pm-dusk: linear-gradient(
+    180deg,
+    var(--pm-dusk-1) 0 46%,
+    var(--pm-dusk-2) 46% 56%,
+    var(--pm-dusk-3) 56% 66%,
+    var(--pm-dusk-4) 66% 76%,
+    var(--pm-dusk-5) 76% 100%
+  );
+  /* Same bands laid sideways, for progress bars and wide strips. */
+  --pm-sunset-x: linear-gradient(
+    90deg,
+    var(--pm-band-1) 0 20%,
+    var(--pm-band-2) 20% 40%,
+    var(--pm-band-3) 40% 60%,
+    var(--pm-band-4) 60% 80%,
+    var(--pm-band-5) 80% 100%
+  );
+  --pm-dusk-x: linear-gradient(
+    90deg,
+    var(--pm-dusk-1) 0 20%,
+    var(--pm-dusk-2) 20% 40%,
+    var(--pm-dusk-3) 40% 60%,
+    var(--pm-dusk-4) 60% 80%,
+    var(--pm-dusk-5) 80% 100%
+  );
+  /* What components use: sunset by day, dusk by night */
+  --pm-signature: var(--pm-sunset);
+  --pm-signature-x: var(--pm-sunset-x);
+  /* The five signature band colours on their own (for SVG fills, particles) */
+  --pm-sig-1: var(--pm-band-1);
+  --pm-sig-2: var(--pm-band-2);
+  --pm-sig-3: var(--pm-band-3);
+  --pm-sig-4: var(--pm-band-4);
+  --pm-sig-5: var(--pm-band-5);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --pm-font-display: "Fredoka", "Baloo 2", "Nunito", ui-rounded, system-ui,
+    sans-serif;
+  --pm-font-body: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --pm-font-note: "Caveat", "Comic Sans MS", cursive;
+
+  /* Fluid scale: 360px viewport → 1280px viewport */
+  --pm-text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --pm-text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --pm-text-md: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --pm-text-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --pm-text-xl: clamp(1.375rem, 1.27rem + 0.45vw, 1.625rem);
+  --pm-text-2xl: clamp(1.75rem, 1.56rem + 0.8vw, 2.25rem);
+  --pm-text-3xl: clamp(2.25rem, 1.9rem + 1.5vw, 3.25rem);
+  --pm-text-4xl: clamp(2.75rem, 2.2rem + 2.5vw, 4.5rem);
+
+  --pm-weight-regular: 400;
+  --pm-weight-medium: 500;
+  --pm-weight-bold: 700;
+  --pm-weight-black: 800;
+
+  --pm-leading-tight: 1.1;
+  --pm-leading-snug: 1.3;
+  --pm-leading-body: 1.55;
+
+  /* ---- Space (4px grid) ------------------------------------------------ */
+  --pm-space-0: 0;
+  --pm-space-1: 0.25rem;
+  --pm-space-2: 0.5rem;
+  --pm-space-3: 0.75rem;
+  --pm-space-4: 1rem;
+  --pm-space-5: 1.25rem;
+  --pm-space-6: 1.5rem;
+  --pm-space-8: 2rem;
+  --pm-space-10: 2.5rem;
+  --pm-space-12: 3rem;
+  --pm-space-16: 4rem;
+  /* Page gutter grows with the viewport */
+  --pm-gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+
+  /* ---- Shape ----------------------------------------------------------- */
+  --pm-radius-sm: 10px;
+  --pm-radius-md: 16px;
+  --pm-radius-lg: 24px;
+  --pm-radius-pill: 999px;
+  /* Hand-cut, slightly uneven corners – like the logo's sticker edge */
+  --pm-radius-sticker: 22px 28px 20px 26px / 26px 20px 28px 22px;
+  /* Organic blob for avatars, photo frames and illustrations */
+  --pm-radius-blob: 46% 54% 52% 48% / 52% 46% 54% 48%;
+  /* Map-pin teardrop (element must be rotated -45deg) */
+  --pm-radius-pin: 50% 50% 50% 0;
+
+  --pm-border: 3px; /* the sticker outline weight */
+  --pm-border-thin: 2px;
+  --pm-icon-stroke: 2px;
+
+  /* ---- Depth: solid "sticker" shadows, never blurry -------------------- */
+  --pm-lift-1: 0 3px 0 0 var(--pm-outline);
+  --pm-lift-2: 0 5px 0 0 var(--pm-outline);
+  --pm-lift-3: 0 8px 0 0 var(--pm-outline);
+  /* For floating things over the map, add a soft ambient shadow too */
+  --pm-float: 0 5px 0 0 var(--pm-outline),
+    0 14px 30px -10px rgb(1 28 33 / 0.35);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --pm-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pm-dur-fast: 120ms;
+  --pm-dur-base: 220ms;
+  --pm-dur-slow: 420ms;
+
+  /* ---- Layers (Leaflet panes sit at 400–700) --------------------------- */
+  --pm-z-map: 1;
+  --pm-z-overlay: 1000;
+  --pm-z-nav: 1100;
+  --pm-z-sheet: 1200;
+  --pm-z-toast: 1300;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --pm-container: 1200px;
+  --pm-nav-h: 64px;
+  --pm-tap: 44px; /* minimum touch target */
+
+  color-scheme: light;
+}
+
+/* Breakpoints (CSS vars can't be used in @media; use these literal values):
+   --sm  480px   large phones
+   --md  768px   tablets / dialog becomes a centred modal
+   --lg  1024px  laptops / nav links appear in the top bar
+   --xl  1280px  wide desktop                                               */
+@media (min-width: 768px) {
+  :root {
+    --pm-nav-h: 72px;
+  }
+}
+
+/* ---- "Night map" theme: the logo's teal becomes the canvas --------------- */
+[data-theme="night"] {
+  --pm-bg: var(--pm-teal-950);
+  --pm-surface: var(--pm-teal-900);
+  --pm-surface-sunk: var(--pm-teal-950);
+  --pm-text: var(--pm-cream);
+  --pm-text-muted: #9fc3c6;
+  --pm-text-on-teal: var(--pm-cream);
+  --pm-outline: #000f12;
+  --pm-outline-soft: var(--pm-teal-700);
+  --pm-focus: var(--pm-aqua-300);
+  --pm-link: var(--pm-aqua-300);
+  --pm-link-mark: var(--pm-pink-400);
+
+  --pm-accent: var(--pm-pink-400);
+  --pm-accent-hover: var(--pm-pink-300);
+  --pm-accent-soft: var(--pm-teal-700);
+  --pm-accent-wash: var(--pm-teal-800);
+  --pm-accent-strong: var(--pm-pink-300);
+  --pm-accent-on: var(--pm-teal-950);
+  --pm-accent-2: var(--pm-aqua-300);
+  --pm-accent-2-hover: var(--pm-aqua-100);
+  --pm-accent-2-soft: var(--pm-teal-800);
+  --pm-accent-2-strong: var(--pm-aqua-300);
+  --pm-icon-accent: var(--pm-aqua-300);
+  --pm-input-focus: var(--pm-pink-400);
+  --pm-input-ring: rgb(255 131 209 / 0.35);
+
+  --pm-nav-bg: var(--pm-teal-900);
+  --pm-nav-edge: var(--pm-pink-400);
+
+  --pm-signature: var(--pm-dusk);
+  --pm-signature-x: var(--pm-dusk-x);
+  --pm-sig-1: var(--pm-dusk-1);
+  --pm-sig-2: var(--pm-dusk-2);
+  --pm-sig-3: var(--pm-dusk-3);
+  --pm-sig-4: var(--pm-dusk-4);
+  --pm-sig-5: var(--pm-dusk-5);
+
+  --pm-tertiary: var(--pm-teal-500);
+  --pm-tertiary-hover: var(--pm-teal-400);
+
+  --pm-status-lost-bg: var(--pm-pink-800);
+  --pm-status-lost-fg: var(--pm-pink-100);
+  --pm-status-found-bg: #0f4a34;
+  --pm-status-found-fg: var(--pm-mint-100);
+  --pm-status-sighting-bg: #5a3a08;
+  --pm-status-sighting-fg: var(--pm-sun-100);
+  --pm-status-injured-bg: #6e1a14;
+  --pm-status-injured-fg: var(--pm-coral-100);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pm-dur-fast: 0ms;
+    --pm-dur-base: 0ms;
+    --pm-dur-slow: 0ms;
+  }
+}

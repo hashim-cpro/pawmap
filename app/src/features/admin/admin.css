@@ -1,0 +1,13 @@
+/* Admin screens. Tokens only, so day and night themes both work. */
+.pm-admin-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--pm-space-3); }
+.pm-admin-tile { display: flex; flex-direction: column; gap: var(--pm-space-1); }
+.pm-admin-tile .pm-stat { height: 100%; }
+.pm-admin-target { font-size: var(--pm-text-xs); font-weight: var(--pm-weight-bold); color: var(--pm-text-muted); }
+.pm-admin-target.is-good { color: var(--pm-mint-700); }
+.pm-admin-target.is-low { color: var(--pm-coral-700); }
+.pm-admin-controls { display: flex; flex-wrap: wrap; gap: var(--pm-space-3); align-items: end; }
+.pm-admin-controls > * { flex: 1 1 180px; }
+.pm-admin-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--pm-text-xs); word-break: break-all; }
+.pm-admin-details { max-width: 40ch; white-space: pre-wrap; }
+.pm-admin-numbers { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--pm-space-2); align-items: end; }
+.pm-admin-sub { border-top: var(--pm-border-thin) dashed var(--pm-outline-soft); padding-top: var(--pm-space-3); }

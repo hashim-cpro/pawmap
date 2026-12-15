@@ -1,0 +1,1317 @@
+/* ==========================================================================
+   PawMap Components
+   Requires pawmap-tokens.css. All classes are prefixed `pm-` so they can live
+   next to the older main.css / map.css while pages are migrated.
+
+   Contents
+     1. Base (opt-in with <body class="pm-root">)
+     2. Layout utilities
+     3. Typography & logo devices (sunset text, wobble, whoosh, notes)
+     4. Icons
+     5. Buttons & FAB
+     6. Form fields, segmented picker, drop zone
+     7. Chips & status badges
+     8. Cards, report card, avatar
+     9. Navigation (top bar + mobile tab bar)
+    10. Map overlays: search, HUD, markers, location dot
+    11. Sheet / dialog (bottom sheet on phones, modal on tablet+)
+    12. Feedback: alert, toast, progress, empty state
+   ========================================================================== */
+
+/* 1. Base ------------------------------------------------------------------ */
+.pm-root,
+.pm-root *,
+.pm-root *::before,
+.pm-root *::after {
+  box-sizing: border-box;
+}
+
+.pm-root {
+  margin: 0;
+  background: var(--pm-bg);
+  color: var(--pm-text);
+  font-family: var(--pm-font-body);
+  font-size: var(--pm-text-md);
+  line-height: var(--pm-leading-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pm-root :where(h1, h2, h3, h4) {
+  margin: 0;
+  font-family: var(--pm-font-display);
+  font-weight: 600;
+  line-height: var(--pm-leading-tight);
+  letter-spacing: -0.01em;
+}
+.pm-root :where(p) {
+  margin: 0;
+}
+.pm-root :where(a) {
+  color: var(--pm-link);
+  font-weight: var(--pm-weight-bold);
+}
+/* Links inside running text get a highlighter stroke that fills on hover */
+.pm-root :where(p, li, td, dd, figcaption, .pm-prose) > :where(a:not([class])) {
+  text-decoration: none;
+  background: linear-gradient(var(--pm-link-mark), var(--pm-link-mark)) 0 100% / 100% 0.3em no-repeat;
+  transition: background-size var(--pm-dur-base) var(--pm-ease-out), color var(--pm-dur-base);
+}
+.pm-root :where(p, li, td, dd, figcaption, .pm-prose) > :where(a:not([class])):hover {
+  background-size: 100% 100%;
+  color: var(--pm-ink);
+}
+.pm-root :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.pm-root :focus-visible {
+  outline: 3px solid var(--pm-focus);
+  outline-offset: 3px;
+}
+
+/* 2. Layout ---------------------------------------------------------------- */
+.pm-container {
+  width: 100%;
+  max-width: var(--pm-container);
+  margin-inline: auto;
+  padding-inline: var(--pm-gutter);
+}
+.pm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pm-stack-gap, var(--pm-space-4));
+}
+.pm-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pm-cluster-gap, var(--pm-space-3));
+}
+/* Auto-fitting grid: columns collapse on their own as the screen narrows */
+.pm-grid {
+  display: grid;
+  gap: var(--pm-grid-gap, var(--pm-space-6));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--pm-grid-min, 260px)), 1fr)
+  );
+}
+.pm-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pm-hide-mobile {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  .pm-hide-mobile {
+    display: revert !important;
+  }
+  .pm-hide-tablet-up {
+    display: none !important;
+  }
+}
+
+/* 3. Typography & logo devices -------------------------------------------- */
+.pm-display {
+  font-family: var(--pm-font-display);
+  font-size: var(--pm-text-4xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.pm-h1 { font: 600 var(--pm-text-3xl) / var(--pm-leading-tight) var(--pm-font-display); }
+.pm-h2 { font: 600 var(--pm-text-2xl) / var(--pm-leading-tight) var(--pm-font-display); }
+.pm-h3 { font: 600 var(--pm-text-xl) / var(--pm-leading-snug) var(--pm-font-display); }
+.pm-h4 { font: 600 var(--pm-text-lg) / var(--pm-leading-snug) var(--pm-font-display); }
+.pm-body-lg { font-size: var(--pm-text-lg); }
+.pm-body-sm { font-size: var(--pm-text-sm); }
+.pm-caption {
+  font-size: var(--pm-text-xs);
+  font-weight: var(--pm-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pm-text-muted);
+}
+.pm-muted { color: var(--pm-text-muted); }
+
+/* Hand-written annotation – Caveat, like a marker note on the map */
+.pm-note {
+  font-family: var(--pm-font-note);
+  font-size: calc(var(--pm-text-lg) * 1.2);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--pm-accent-2-strong);
+}
+
+/* Sunset text: the wordmark's banded pink→yellow fill.
+   Only for large display text (≥ 24px) – the light bands need size. */
+.pm-sunset-text {
+  background: var(--pm-signature);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* …wrapped in the teal sticker outline, exactly like the logo */
+.pm-sticker-text {
+  background: var(--pm-signature);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 0 0 var(--pm-teal-600))
+    drop-shadow(-2px 0 0 var(--pm-teal-600))
+    drop-shadow(0 2px 0 var(--pm-teal-600))
+    drop-shadow(0 -2px 0 var(--pm-teal-600))
+    drop-shadow(0 4px 0 var(--pm-teal-600));
+}
+@media (min-width: 768px) {
+  .pm-sticker-text {
+    filter: drop-shadow(3px 0 0 var(--pm-teal-600))
+      drop-shadow(-3px 0 0 var(--pm-teal-600))
+      drop-shadow(0 3px 0 var(--pm-teal-600))
+      drop-shadow(0 -3px 0 var(--pm-teal-600))
+      drop-shadow(0 5px 0 var(--pm-teal-600));
+  }
+}
+
+/* Wobble: letters hop off the baseline like "Pawmap" does.
+   Wrap each letter in a <span> (or add data-pm-wobble and let the helper
+   script split it). Background is applied per letter so sunset still works. */
+.pm-wobble { display: inline-block; }
+.pm-wobble > span {
+  display: inline-block;
+  transition: transform var(--pm-dur-base) var(--pm-ease-bounce);
+}
+/* With sunset/sticker text, each letter paints its own bands (the parent
+   stops painting) so every hop keeps the full pink→sun stripe. */
+.pm-wobble:is(.pm-sunset-text, .pm-sticker-text) { background: none; }
+.pm-wobble:is(.pm-sunset-text, .pm-sticker-text) > span {
+  /* Own layer per letter: without it Chrome sometimes skips painting a
+     rotated, text-clipped letter inside the outlined (filtered) word. */
+  will-change: transform;
+  background: var(--pm-signature);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pm-wobble > span:nth-child(4n + 1) { transform: translateY(0.02em) rotate(-4deg); }
+.pm-wobble > span:nth-child(4n + 2) { transform: translateY(-0.05em) rotate(3deg); }
+.pm-wobble > span:nth-child(4n + 3) { transform: translateY(0.04em) rotate(-2deg); }
+.pm-wobble > span:nth-child(4n + 4) { transform: translateY(-0.03em) rotate(5deg); }
+.pm-wobble:hover > span { transform: translateY(-0.08em) rotate(0); }
+
+/* Whoosh marks: the little motion scribbles beside the logo's letters.
+   Put on any positioned element; pick a corner with a modifier. */
+.pm-whoosh { position: relative; }
+.pm-whoosh::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 22px;
+  top: -14px;
+  right: -16px;
+  background: var(--pm-whoosh-color, var(--pm-teal-600));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M3 19 13 9M9 20l12-12M16 19l7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M3 19 13 9M9 20l12-12M16 19l7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+.pm-whoosh--left::after {
+  right: auto;
+  left: -16px;
+  transform: scaleX(-1);
+}
+.pm-whoosh--bottom::after {
+  top: auto;
+  bottom: -14px;
+  transform: scaleY(-1);
+}
+
+/* 4. Icons ----------------------------------------------------------------- */
+/* Line icons in the style of the logo doodles: 24px grid, 2px round strokes.
+   <svg class="pm-icon"><use href="assets/pawmap-icons.svg#paw"/></svg> */
+.pm-icon {
+  width: var(--pm-icon-size, 1.25em);
+  height: var(--pm-icon-size, 1.25em);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--pm-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pm-icon--lg { --pm-icon-size: 2rem; }
+
+/* 5. Buttons --------------------------------------------------------------- */
+/* Pressable stickers: teal outline + solid drop that squashes on press. */
+.pm-btn {
+  --_bg: var(--pm-accent);
+  --_bg-hover: var(--pm-accent-hover);
+  --_fg: var(--pm-accent-on);
+  --_drop: 4px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pm-space-2);
+  min-height: var(--pm-tap);
+  padding: 0.55em 1.3em;
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-pill);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: 0 var(--_drop) 0 0 var(--pm-outline);
+  font-family: var(--pm-font-display);
+  font-size: var(--pm-text-md);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--pm-dur-fast) var(--pm-ease-out),
+    box-shadow var(--pm-dur-fast) var(--pm-ease-out),
+    background-color var(--pm-dur-base) ease;
+}
+.pm-btn:hover {
+  background: var(--_bg-hover);
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 calc(var(--_drop) + 2px) 0 0 var(--pm-outline);
+}
+.pm-btn:active {
+  transform: translateY(var(--_drop));
+  box-shadow: 0 0 0 0 var(--pm-outline);
+}
+.pm-btn:disabled,
+.pm-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pm-btn--alt { --_bg: var(--pm-accent-2); --_bg-hover: var(--pm-accent-2-hover); --_fg: var(--pm-accent-on); }
+/* Fixed-colour variants (same in both themes) */
+.pm-btn--sun { --_bg: var(--pm-sun-300); --_bg-hover: var(--pm-sun-200); --_fg: var(--pm-ink); }
+.pm-btn--pink { --_bg: var(--pm-pink-400); --_bg-hover: var(--pm-pink-300); --_fg: var(--pm-ink); }
+.pm-btn--teal {
+  --_bg: var(--pm-tertiary);
+  --_bg-hover: var(--pm-tertiary-hover);
+  --_fg: var(--pm-text-on-teal);
+}
+.pm-btn--ghost {
+  --_bg: var(--pm-surface);
+  --_bg-hover: var(--pm-surface-sunk);
+  --_fg: var(--pm-text);
+}
+.pm-btn--danger {
+  --_bg: var(--pm-coral-400);
+  --_bg-hover: #ff9a8d;
+}
+/* The signature: banded sunset fill, for the one hero action on a screen */
+.pm-btn--sunset { --_bg: var(--pm-signature); --_bg-hover: var(--pm-signature); --_fg: var(--pm-ink); }
+.pm-btn--sunset:hover { filter: saturate(1.15); }
+
+.pm-btn--sm {
+  --_drop: 3px;
+  min-height: 36px;
+  padding: 0.35em 0.95em;
+  font-size: var(--pm-text-sm);
+  border-width: var(--pm-border-thin);
+}
+.pm-btn--lg {
+  --_drop: 6px;
+  min-height: 56px;
+  padding: 0.6em 1.6em;
+  font-size: var(--pm-text-lg);
+}
+.pm-btn--block { width: 100%; }
+.pm-btn--icon {
+  width: var(--pm-tap);
+  padding: 0;
+  aspect-ratio: 1;
+}
+.pm-btn--icon.pm-btn--sm { width: 36px; }
+
+/* Floating action button: the paw-pin bubble. Grows on larger screens. */
+.pm-fab {
+  --_drop: 5px;
+  position: fixed;
+  right: max(var(--pm-space-4), env(safe-area-inset-right));
+  bottom: calc(var(--pm-fab-offset, 0px) + max(var(--pm-space-4), env(safe-area-inset-bottom)));
+  z-index: var(--pm-z-overlay);
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: var(--pm-radius-blob);
+  font-size: 1.6rem;
+}
+.pm-fab .pm-icon { --pm-icon-size: 28px; stroke-width: 2.5px; }
+.pm-fab--extended {
+  width: auto;
+  padding-inline: 1.2rem 1.4rem;
+  border-radius: var(--pm-radius-pill);
+  font-size: var(--pm-text-md);
+}
+@media (min-width: 768px) {
+  .pm-fab {
+    width: 68px;
+    height: 68px;
+    right: var(--pm-space-8);
+    bottom: var(--pm-space-8);
+  }
+  .pm-fab--extended { width: auto; height: 60px; }
+}
+
+/* 6. Forms ----------------------------------------------------------------- */
+.pm-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pm-space-2);
+}
+.pm-label {
+  font-family: var(--pm-font-display);
+  font-size: var(--pm-text-sm);
+  font-weight: 600;
+  color: var(--pm-text);
+}
+.pm-label .pm-optional {
+  font-family: var(--pm-font-body);
+  font-weight: 400;
+  color: var(--pm-text-muted);
+}
+.pm-input,
+.pm-select,
+.pm-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border: var(--pm-border-thin) solid var(--pm-outline);
+  border-radius: var(--pm-radius-md);
+  background: var(--pm-surface);
+  color: var(--pm-text);
+  font: inherit;
+  font-size: max(16px, var(--pm-text-md)); /* ≥16px stops iOS zoom-on-focus */
+  box-shadow: inset 0 3px 0 0 rgb(5 97 110 / 0.08);
+  transition: border-color var(--pm-dur-base), box-shadow var(--pm-dur-base);
+}
+.pm-input::placeholder,
+.pm-textarea::placeholder {
+  color: var(--pm-text-muted);
+  opacity: 0.8;
+}
+.pm-input:focus,
+.pm-select:focus,
+.pm-textarea:focus {
+  outline: none;
+  border-color: var(--pm-input-focus);
+  box-shadow: 0 0 0 4px var(--pm-input-ring);
+}
+.pm-textarea { min-height: 112px; resize: vertical; }
+.pm-select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2305616E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1.1rem;
+}
+.pm-help { font-size: var(--pm-text-sm); color: var(--pm-text-muted); }
+.pm-field--error .pm-input,
+.pm-field--error .pm-select,
+.pm-field--error .pm-textarea { border-color: var(--pm-coral-700); }
+.pm-field--error .pm-help { color: var(--pm-status-injured-fg); font-weight: 700; }
+
+/* Input with a leading icon */
+.pm-input-wrap { position: relative; }
+.pm-input-wrap > .pm-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--pm-teal-600);
+  pointer-events: none;
+}
+.pm-input-wrap > .pm-input { padding-left: 2.8rem; }
+
+/* Checkbox / radio */
+.pm-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  min-height: var(--pm-tap);
+  cursor: pointer;
+  font-weight: 600;
+}
+.pm-check input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: var(--pm-border-thin) solid var(--pm-outline);
+  border-radius: 8px;
+  background: var(--pm-surface) center / 16px no-repeat;
+  box-shadow: 0 2px 0 0 var(--pm-outline);
+  cursor: pointer;
+  transition: background-color var(--pm-dur-fast);
+}
+.pm-check input[type="radio"] { border-radius: 50%; }
+.pm-check input:checked {
+  background-color: var(--pm-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2E33' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+}
+.pm-check input[type="radio"]:checked {
+  background-image: radial-gradient(circle, var(--pm-ink) 0 4px, transparent 5px);
+}
+
+/* Segmented picker: choose one of a few (e.g. incident type).
+   2 × 2 in narrow spaces, one row once its own box is ≥ 420px wide
+   (a container query, so it adapts inside sheets and cards too).
+   <fieldset class="pm-segmented"><legend>…</legend>
+     <div class="pm-segmented__options"><label><input type="radio">…</label>…</div>
+   </fieldset> */
+.pm-segmented {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pm-segmented legend { margin-bottom: var(--pm-space-2); padding: 0; }
+.pm-segmented__options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--pm-space-2);
+}
+@container (min-width: 420px) {
+  .pm-segmented__options { grid-template-columns: repeat(var(--pm-segmented-cols, 4), 1fr); }
+}
+.pm-segmented label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pm-space-2);
+  min-height: var(--pm-tap);
+  padding: 0.5rem 0.75rem;
+  border: var(--pm-border-thin) solid var(--pm-outline-soft);
+  border-radius: var(--pm-radius-md);
+  background: var(--pm-surface);
+  font-family: var(--pm-font-display);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--pm-dur-base) var(--pm-ease-bounce),
+    border-color var(--pm-dur-base), background-color var(--pm-dur-base);
+}
+.pm-segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pm-segmented label:has(input:checked) {
+  border-color: var(--pm-outline);
+  background: var(--_seg, var(--pm-accent));
+  color: var(--pm-ink);
+  box-shadow: 0 3px 0 0 var(--pm-outline);
+  transform: translateY(-2px) rotate(-1.5deg);
+}
+.pm-segmented label:has(input:focus-visible) {
+  outline: 3px solid var(--pm-focus);
+  outline-offset: 2px;
+}
+.pm-segmented [data-status="lost"] { --_seg: var(--pm-status-lost-solid); }
+.pm-segmented [data-status="found"] { --_seg: var(--pm-status-found-solid); }
+.pm-segmented [data-status="sighting"] { --_seg: var(--pm-status-sighting-solid); }
+.pm-segmented [data-status="injured"] { --_seg: var(--pm-status-injured-solid); }
+
+/* Drop zone for photos / videos */
+.pm-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pm-space-2);
+  padding: var(--pm-space-6) var(--pm-space-4);
+  border: var(--pm-border) dashed var(--pm-teal-300);
+  border-radius: var(--pm-radius-sticker);
+  background: var(--pm-surface-sunk);
+  color: var(--pm-text-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--pm-dur-base), background-color var(--pm-dur-base);
+}
+.pm-dropzone:hover,
+.pm-dropzone:focus-within,
+.pm-dropzone.is-dragover {
+  border-color: var(--pm-input-focus);
+  background: var(--pm-accent-wash);
+}
+.pm-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pm-dropzone .pm-icon { --pm-icon-size: 2rem; color: var(--pm-icon-accent); }
+
+/* 7. Chips & badges -------------------------------------------------------- */
+.pm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2em 0.75em 0.25em;
+  border: var(--pm-border-thin) solid currentColor;
+  border-radius: var(--pm-radius-pill);
+  background: var(--pm-surface-sunk);
+  color: var(--pm-teal-700);
+  font-family: var(--pm-font-display);
+  font-size: var(--pm-text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+[data-theme="night"] .pm-chip { color: var(--pm-teal-100); }
+.pm-chip .pm-icon { --pm-icon-size: 1em; }
+.pm-chip--lost { background: var(--pm-status-lost-bg); color: var(--pm-status-lost-fg); }
+.pm-chip--found { background: var(--pm-status-found-bg); color: var(--pm-status-found-fg); }
+.pm-chip--sighting { background: var(--pm-status-sighting-bg); color: var(--pm-status-sighting-fg); }
+.pm-chip--injured { background: var(--pm-status-injured-bg); color: var(--pm-status-injured-fg); }
+/* Solid "sticker" badge, e.g. over a photo */
+.pm-chip--solid {
+  border-color: var(--pm-teal-600);
+  background: var(--_chip, var(--pm-accent));
+  color: var(--pm-ink);
+  box-shadow: 0 2px 0 0 var(--pm-teal-600);
+  transform: rotate(-3deg);
+}
+.pm-chip--solid.pm-chip--lost { --_chip: var(--pm-status-lost-solid); }
+.pm-chip--solid.pm-chip--found { --_chip: var(--pm-status-found-solid); }
+.pm-chip--solid.pm-chip--sighting { --_chip: var(--pm-status-sighting-solid); }
+.pm-chip--solid.pm-chip--injured { --_chip: var(--pm-status-injured-solid); }
+
+/* Filter chip (toggleable) */
+button.pm-chip {
+  min-height: 36px;
+  cursor: pointer;
+  transition: transform var(--pm-dur-base) var(--pm-ease-bounce);
+}
+button.pm-chip:hover { transform: translateY(-1px); }
+button.pm-chip[aria-pressed="true"] {
+  border-color: var(--pm-teal-600);
+  background: var(--pm-teal-600);
+  color: var(--pm-cream);
+}
+
+/* 8. Cards ----------------------------------------------------------------- */
+/* The sticker card: thick teal outline, uneven corners, solid lift. */
+.pm-card {
+  position: relative;
+  padding: var(--pm-card-pad, clamp(1rem, 0.8rem + 1vw, 1.5rem));
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-sticker);
+  background: var(--pm-surface);
+  box-shadow: var(--pm-lift-2);
+}
+.pm-card--flat { box-shadow: none; border-color: var(--pm-outline-soft); }
+.pm-card--teal {
+  background: var(--pm-teal-600);
+  color: var(--pm-cream);
+}
+.pm-card--sunset { background: var(--pm-signature); color: var(--pm-ink); }
+/* Interactive cards hop when hovered */
+a.pm-card,
+.pm-card--interactive {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--pm-dur-base) var(--pm-ease-bounce),
+    box-shadow var(--pm-dur-base) var(--pm-ease-out);
+}
+a.pm-card:hover,
+.pm-card--interactive:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow: var(--pm-lift-3);
+}
+
+/* Report card: photo + status + meta. Horizontal on phones (compact list),
+   stacked once the grid gives it room. */
+.pm-card.pm-report {
+  --pm-card-pad: 0;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  overflow: hidden;
+}
+.pm-report__media {
+  position: relative;
+  background: var(--pm-signature);
+  min-height: 100%;
+}
+.pm-report__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pm-report__media .pm-chip { position: absolute; top: 8px; left: 8px; }
+.pm-report__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pm-space-1);
+  padding: var(--pm-space-3) var(--pm-space-4);
+}
+.pm-report__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pm-space-1) var(--pm-space-3);
+  color: var(--pm-text-muted);
+  font-size: var(--pm-text-sm);
+}
+.pm-report__meta span { display: inline-flex; align-items: center; gap: 0.3em; }
+@media (min-width: 600px) {
+  .pm-card.pm-report { grid-template-columns: 1fr; }
+  .pm-report__media { aspect-ratio: 4 / 3; min-height: 0; }
+  .pm-report__media .pm-chip { top: 12px; left: 12px; }
+  .pm-report__body { padding: var(--pm-space-4) var(--pm-space-5) var(--pm-space-5); }
+}
+
+/* Avatar in the logo's blob shape */
+.pm-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: var(--pm-avatar-size, 44px);
+  height: var(--pm-avatar-size, 44px);
+  flex: none;
+  overflow: hidden;
+  border: var(--pm-border-thin) solid var(--pm-outline);
+  border-radius: var(--pm-radius-blob);
+  background: var(--pm-sun-300);
+  color: var(--pm-ink);
+  font-family: var(--pm-font-display);
+  font-weight: 700;
+}
+.pm-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pm-avatar--lg { --pm-avatar-size: 72px; font-size: 1.5rem; }
+
+/* 9. Navigation ------------------------------------------------------------ */
+.pm-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--pm-z-nav);
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  height: var(--pm-nav-h);
+  padding-inline: var(--pm-gutter);
+  background: var(--pm-nav-bg);
+  color: var(--pm-cream);
+  border-bottom: var(--pm-border) solid var(--pm-nav-edge);
+}
+.pm-nav__brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 100%;
+  padding-block: 8px;
+}
+.pm-nav__brand img { height: 100%; width: auto; }
+.pm-nav__brand .pm-logo-full { display: none; }
+@media (min-width: 480px) {
+  .pm-nav__brand .pm-logo-mark { display: none; }
+  .pm-nav__brand .pm-logo-full { display: block; }
+}
+.pm-nav__links {
+  display: none;
+  align-items: center;
+  gap: var(--pm-space-1);
+  margin: 0 0 0 var(--pm-space-6);
+  padding: 0;
+  list-style: none;
+}
+.pm-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pm-space-2);
+  min-height: var(--pm-tap);
+  padding: 0 var(--pm-space-4);
+  border-radius: var(--pm-radius-pill);
+  color: var(--pm-cream);
+  font-family: var(--pm-font-display);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--pm-dur-base);
+}
+.pm-nav__link:hover { background: rgb(255 255 255 / 0.12); }
+.pm-nav__link[aria-current="page"] {
+  background: var(--pm-accent);
+  color: var(--pm-accent-on);
+  font-weight: 600;
+}
+.pm-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-2);
+  margin-left: auto;
+}
+@media (min-width: 1024px) {
+  .pm-nav__links { display: flex; }
+}
+
+/* Mobile tab bar: the top-bar links move to the thumb zone below 1024px. */
+.pm-tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: var(--pm-z-nav);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: var(--pm-space-2) var(--pm-space-2)
+    max(var(--pm-space-2), env(safe-area-inset-bottom));
+  background: var(--pm-nav-bg);
+  border-top: var(--pm-border) solid var(--pm-nav-edge);
+}
+.pm-tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border-radius: var(--pm-radius-md);
+  color: var(--pm-teal-100);
+  font-family: var(--pm-font-display);
+  font-size: var(--pm-text-xs);
+  font-weight: 500;
+  text-decoration: none;
+}
+.pm-tabbar a .pm-icon { --pm-icon-size: 24px; }
+.pm-tabbar a[aria-current="page"] { background: var(--pm-accent); color: var(--pm-accent-on); }
+@media (min-width: 1024px) {
+  .pm-tabbar { display: none; }
+}
+/* Pages with a tab bar reserve room for it so the FAB and content clear it */
+.pm-has-tabbar { --pm-fab-offset: 76px; padding-bottom: 76px; }
+@media (min-width: 1024px) {
+  .pm-has-tabbar { --pm-fab-offset: 0px; padding-bottom: 0; }
+}
+
+/* 10. Map overlays --------------------------------------------------------- */
+/* Floating search: full-width on phones, fixed-width pill on tablets+. */
+.pm-search {
+  position: absolute;
+  top: var(--pm-space-3);
+  left: var(--pm-space-3);
+  right: var(--pm-space-3);
+  z-index: var(--pm-z-overlay);
+}
+.pm-search .pm-input {
+  border-width: var(--pm-border);
+  border-radius: var(--pm-radius-pill);
+  box-shadow: var(--pm-float);
+  padding-left: 3rem;
+}
+.pm-search .pm-input-wrap > .pm-icon { left: 1.1rem; }
+.pm-search__results {
+  margin: var(--pm-space-2) 0 0;
+  padding: var(--pm-space-2);
+  list-style: none;
+  max-height: min(50vh, 320px);
+  overflow-y: auto;
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-lg);
+  background: var(--pm-surface);
+  box-shadow: var(--pm-float);
+}
+.pm-search__results li {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  min-height: var(--pm-tap);
+  padding: var(--pm-space-2) var(--pm-space-3);
+  border-radius: var(--pm-radius-md);
+  cursor: pointer;
+}
+.pm-search__results li:hover,
+.pm-search__results li[aria-selected="true"] { background: var(--pm-accent-soft); }
+.pm-search__results .pm-icon { color: var(--pm-accent-2-strong); }
+@media (min-width: 768px) {
+  .pm-search {
+    top: var(--pm-space-5);
+    left: var(--pm-space-5);
+    right: auto;
+    width: 380px;
+  }
+}
+
+/* Reporting HUD: floating pill that docks above the tab bar on phones. */
+.pm-hud {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--pm-fab-offset, 0px) + var(--pm-space-4));
+  translate: -50% 0;
+  z-index: var(--pm-z-overlay);
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--pm-space-3));
+  padding: var(--pm-space-2) var(--pm-space-2) var(--pm-space-2) var(--pm-space-4);
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-pill);
+  background: var(--pm-surface);
+  box-shadow: var(--pm-float);
+  animation: pm-pop var(--pm-dur-slow) var(--pm-ease-bounce);
+}
+.pm-hud__count {
+  font-family: var(--pm-font-display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pm-hud__count b { color: var(--pm-accent-2-strong); }
+@media (max-width: 479px) {
+  .pm-hud {
+    left: var(--pm-space-3);
+    right: var(--pm-space-3);
+    translate: none;
+    width: auto;
+    border-radius: var(--pm-radius-lg);
+    flex-wrap: wrap;
+    padding: var(--pm-space-3);
+  }
+  .pm-hud__count { flex: 1 1 100%; }
+  .pm-hud .pm-btn { flex: 1; }
+}
+
+/* Map marker: teardrop pin in the logo's style. Use inside L.divIcon with
+   iconSize [44, 56] and iconAnchor [22, 54].
+   <div class="pm-marker pm-marker--lost"><svg class="pm-icon">…</svg></div> */
+.pm-marker {
+  --_m: var(--pm-accent-2);
+  position: relative;
+  width: 44px;
+  height: 56px;
+  filter: drop-shadow(0 3px 0 var(--pm-teal-800));
+  transition: transform var(--pm-dur-base) var(--pm-ease-bounce);
+  transform-origin: 50% 100%;
+}
+.pm-marker::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 40px;
+  height: 40px;
+  border: var(--pm-border) solid var(--pm-teal-600);
+  border-radius: var(--pm-radius-pin);
+  background: var(--_m);
+  transform: rotate(-45deg);
+  box-sizing: border-box;
+}
+.pm-marker .pm-icon {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50% 0;
+  --pm-icon-size: 20px;
+  stroke-width: 2.4px;
+  color: var(--pm-ink);
+}
+.pm-marker:hover,
+.pm-marker.is-active { transform: scale(1.12) translateY(-3px); }
+.pm-marker--lost { --_m: var(--pm-status-lost-solid); }
+.pm-marker--found { --_m: var(--pm-status-found-solid); }
+.pm-marker--sighting { --_m: var(--pm-status-sighting-solid); }
+.pm-marker--injured { --_m: var(--pm-status-injured-solid); }
+/* Draft pin: dashed + gently bobbing until submitted */
+.pm-marker--draft::before {
+  background: var(--pm-surface);
+  border-style: dashed;
+}
+.pm-marker--draft .pm-icon { color: var(--pm-teal-600); }
+.pm-marker--draft { animation: pm-bob 1.6s ease-in-out infinite; }
+
+/* "You are here" dot */
+.pm-locate-dot {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--pm-cream);
+  border-radius: 50%;
+  background: var(--pm-teal-500);
+  box-shadow: 0 0 0 2px var(--pm-teal-600);
+}
+.pm-locate-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid var(--pm-accent-2);
+  animation: pm-ripple 1.8s ease-out infinite;
+}
+
+/* 11. Sheet / dialog ------------------------------------------------------- */
+/* Use on <dialog class="pm-sheet">. Bottom sheet on phones, centred modal
+   from 768px. Body scrolls; header and footer stay put. */
+.pm-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: var(--pm-z-sheet);
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(92dvh, 92vh);
+  margin: 0;
+  padding: 0;
+  border: var(--pm-border) solid var(--pm-outline);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--pm-surface);
+  color: var(--pm-text);
+  box-shadow: 0 -10px 40px -10px rgb(1 28 33 / 0.4);
+}
+.pm-sheet[open] {
+  display: flex;
+  animation: pm-sheet-up var(--pm-dur-slow) var(--pm-ease-out);
+}
+.pm-sheet::backdrop {
+  background: rgb(1 28 33 / 0.55);
+  backdrop-filter: blur(2px);
+}
+/* Grab handle */
+.pm-sheet::before {
+  content: "";
+  align-self: center;
+  flex: none;
+  width: 44px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: var(--pm-teal-200);
+}
+.pm-sheet__header {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  padding: var(--pm-space-3) var(--pm-space-5) var(--pm-space-3);
+}
+.pm-sheet__header .pm-btn--icon { margin-left: auto; }
+.pm-sheet__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--pm-space-2) var(--pm-space-5) var(--pm-space-5);
+}
+.pm-sheet__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pm-space-3);
+  padding: var(--pm-space-4) var(--pm-space-5)
+    max(var(--pm-space-4), env(safe-area-inset-bottom));
+  border-top: var(--pm-border-thin) dashed var(--pm-outline-soft);
+}
+.pm-sheet__footer .pm-btn { flex: 1 1 auto; }
+@media (min-width: 768px) {
+  .pm-sheet {
+    inset: 0;
+    width: min(560px, calc(100vw - 4rem));
+    max-height: min(86vh, 860px);
+    margin: auto;
+    border-bottom: var(--pm-border) solid var(--pm-outline);
+    border-radius: var(--pm-radius-sticker);
+    box-shadow: var(--pm-lift-3), 0 30px 60px -20px rgb(1 28 33 / 0.5);
+  }
+  .pm-sheet[open] { animation: pm-pop var(--pm-dur-slow) var(--pm-ease-bounce); }
+  .pm-sheet::before { display: none; }
+  .pm-sheet__header { padding: var(--pm-space-6) var(--pm-space-6) var(--pm-space-3); }
+  .pm-sheet__body { padding-inline: var(--pm-space-6); }
+  .pm-sheet__footer { padding-inline: var(--pm-space-6); justify-content: flex-end; }
+  .pm-sheet__footer .pm-btn { flex: 0 0 auto; }
+}
+
+/* 12. Feedback ------------------------------------------------------------- */
+.pm-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pm-space-3);
+  padding: var(--pm-space-3) var(--pm-space-4);
+  border: var(--pm-border-thin) solid currentColor;
+  border-radius: var(--pm-radius-md);
+  background: var(--pm-surface-sunk);
+  color: var(--pm-teal-700);
+  font-weight: 600;
+}
+[data-theme="night"] .pm-alert { color: var(--pm-teal-100); }
+.pm-alert .pm-icon { margin-top: 0.15em; }
+.pm-alert--success { background: var(--pm-status-found-bg); color: var(--pm-status-found-fg); }
+.pm-alert--warning { background: var(--pm-status-sighting-bg); color: var(--pm-status-sighting-fg); }
+.pm-alert--error { background: var(--pm-status-injured-bg); color: var(--pm-status-injured-fg); }
+
+.pm-toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--pm-nav-h) + var(--pm-space-3));
+  translate: -50% 0;
+  z-index: var(--pm-z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: var(--pm-space-3) var(--pm-space-5);
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-pill);
+  background: var(--pm-teal-600);
+  color: var(--pm-cream);
+  box-shadow: var(--pm-float);
+  font-family: var(--pm-font-display);
+  font-weight: 500;
+  animation: pm-pop var(--pm-dur-slow) var(--pm-ease-bounce);
+}
+.pm-toast .pm-icon { color: var(--pm-sun-300); }
+
+/* Progress in sunset bands (e.g. "2 of 3 pins placed") */
+.pm-progress {
+  height: 14px;
+  overflow: hidden;
+  border: var(--pm-border-thin) solid var(--pm-outline);
+  border-radius: var(--pm-radius-pill);
+  background: var(--pm-surface-sunk);
+}
+.pm-progress > span {
+  display: block;
+  height: 100%;
+  /* Full-width bands, clipped: each band always lands at the same spot */
+  background: var(--pm-signature-x);
+  clip-path: inset(0 calc(100% - var(--pm-progress, 0%)) 0 0 round 0 99px 99px 0);
+  transition: clip-path var(--pm-dur-slow) var(--pm-ease-bounce);
+}
+
+.pm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pm-space-3);
+  padding: var(--pm-space-10) var(--pm-space-4);
+  text-align: center;
+}
+.pm-empty__art {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-blob);
+  background: var(--pm-signature);
+  box-shadow: var(--pm-lift-2);
+  color: var(--pm-teal-600);
+}
+.pm-empty__art .pm-icon { --pm-icon-size: 44px; stroke-width: 2.2px; }
+
+/* Keyframes ---------------------------------------------------------------- */
+@keyframes pm-pop {
+  from { opacity: 0; transform: scale(0.85) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pm-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes pm-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes pm-ripple {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-marker--draft,
+  .pm-locate-dot::after { animation: none; }
+}
+
+/* ==========================================================================
+   Home page (landing)
+   The first screen people meet. It says what PawMap is for in one breath,
+   shows the loop (see → report → help → proof), and gets out of the way:
+   one sunset button to the map, one quiet one to report.
+   ========================================================================== */
+.pm-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2rem, 1.2rem + 4vw, 5rem);
+}
+.pm-hero__grid {
+  display: grid;
+  gap: var(--pm-space-10);
+  align-items: center;
+}
+@media (min-width: 900px) { .pm-hero__grid { grid-template-columns: 1.1fr 1fr; } }
+.pm-hero__title {
+  font-family: var(--pm-font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 1.6rem + 5vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.pm-hero__lede { max-width: 44ch; font-size: var(--pm-text-lg); color: var(--pm-text-muted); }
+.pm-hero__doodle {
+  position: absolute;
+  color: var(--pm-outline-soft);
+  pointer-events: none;
+  --pm-icon-size: 56px;
+}
+
+/* The little sticker "map" on the right of the hero. Pure decoration. */
+.pm-hero__art {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 0.92;
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-sticker);
+  background:
+    radial-gradient(circle at 70% 30%, var(--pm-accent-soft) 0 18%, transparent 19%),
+    repeating-linear-gradient(115deg, transparent 0 46px, var(--pm-surface-sunk) 46px 52px),
+    repeating-linear-gradient(25deg, transparent 0 70px, var(--pm-surface-sunk) 70px 78px),
+    var(--pm-surface);
+  box-shadow: var(--pm-lift-3);
+  rotate: 2deg;
+}
+.pm-hero__hex {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1 / 1.1547;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--pm-signature);
+  opacity: 0.85;
+}
+.pm-hero__art .pm-marker { position: absolute; }
+.pm-hero__note {
+  position: absolute;
+  left: -6%;
+  bottom: 8%;
+  max-width: 62%;
+  rotate: -4deg;
+}
+
+/* Full-width bands that stack down the page */
+.pm-band { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
+.pm-band--sunk { background: var(--pm-surface-sunk); }
+.pm-band--teal { background: var(--pm-nav-bg); color: var(--pm-text-on-teal); }
+.pm-band--teal .pm-muted { color: var(--pm-teal-100); }
+.pm-band__head { max-width: 60ch; margin-bottom: var(--pm-space-8); }
+.pm-band__head > * + * { margin-top: var(--pm-space-2); }
+
+/* Numbered loop: see → report → help → proof */
+.pm-steps {
+  display: grid;
+  gap: var(--pm-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  counter-reset: pm-step;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.pm-step { position: relative; counter-increment: pm-step; }
+.pm-step::before {
+  content: counter(pm-step);
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--pm-space-3);
+  border: var(--pm-border-thin) solid var(--pm-outline);
+  border-radius: var(--pm-radius-blob);
+  background: var(--pm-accent);
+  color: var(--pm-accent-on);
+  font: 700 1.2rem var(--pm-font-display);
+  box-shadow: var(--pm-lift-1);
+}
+.pm-step:nth-child(2)::before { background: var(--pm-accent-2); }
+.pm-step:nth-child(3)::before { background: var(--pm-status-found-solid); }
+.pm-step:nth-child(4)::before { background: var(--pm-signature); }
+.pm-step h3 { margin: 0 0 var(--pm-space-1); }
+
+/* Who it's for: three sticker cards with a blob icon */
+.pm-audience { display: grid; gap: var(--pm-space-5); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.pm-audience .pm-card { display: flex; flex-direction: column; gap: var(--pm-space-2); }
+.pm-audience__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: var(--pm-border-thin) solid var(--pm-outline);
+  border-radius: var(--pm-radius-blob);
+  background: var(--pm-accent-soft);
+  color: var(--pm-icon-accent);
+}
+.pm-audience__icon .pm-icon { --pm-icon-size: 28px; }
+
+/* The privacy promise: check-marked list */
+.pm-promise { display: grid; gap: var(--pm-space-3); padding: 0; margin: 0; list-style: none; }
+.pm-promise li { display: flex; gap: var(--pm-space-3); align-items: flex-start; }
+.pm-promise .pm-icon { flex: none; margin-top: 2px; color: var(--pm-status-found-fg); }
+.pm-band--teal .pm-promise .pm-icon { color: var(--pm-accent); }
+
+/* Closing call to action */
+.pm-cta {
+  display: grid;
+  gap: var(--pm-space-5);
+  justify-items: center;
+  padding: clamp(2rem, 1.5rem + 3vw, 3.5rem) var(--pm-space-6);
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-sticker);
+  background: var(--pm-signature);
+  color: var(--pm-ink);
+  text-align: center;
+  box-shadow: var(--pm-lift-3);
+}
+.pm-cta h2 { margin: 0; }
+
+/* ==========================================================================
+   Sign-in buttons
+   Provider buttons follow each provider's own rules (Google: white with the
+   four-colour G; Apple: solid black with the white logo), wrapped in our
+   sticker outline so they still sit in the family.
+   ========================================================================== */
+.pm-auth { display: grid; gap: var(--pm-space-3); }
+.pm-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pm-space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--pm-space-5);
+  border: var(--pm-border) solid var(--pm-outline);
+  border-radius: var(--pm-radius-pill);
+  background: #ffffff;
+  color: #1f1f1f;
+  font: 700 var(--pm-text-md) var(--pm-font-body);
+  box-shadow: var(--pm-lift-1);
+  cursor: pointer;
+  transition: transform var(--pm-dur-fast) var(--pm-ease-bounce), box-shadow var(--pm-dur-fast);
+}
+.pm-auth-btn:hover { transform: translateY(-1px) rotate(-0.5deg); box-shadow: var(--pm-lift-2); }
+.pm-auth-btn:active { transform: translateY(2px); box-shadow: none; }
+.pm-auth-btn:focus-visible { outline: 3px solid var(--pm-focus); outline-offset: 3px; }
+.pm-auth-btn[disabled] { opacity: 0.6; cursor: progress; }
+.pm-auth-btn svg { width: 20px; height: 20px; flex: none; }
+.pm-auth-btn--apple { background: #000000; color: #ffffff; }
+.pm-auth-btn--apple svg { fill: currentColor; }
+.pm-or {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  color: var(--pm-text-muted);
+  font-size: var(--pm-text-sm);
+  font-weight: 700;
+}
+.pm-or::before,
+.pm-or::after { content: ""; flex: 1; border-top: var(--pm-border-thin) dashed var(--pm-outline-soft); }
+.pm-audience > a.pm-card { color: inherit; text-decoration: none; }

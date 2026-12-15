@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PawMap · Instagram profile picture</title>
+<link rel="stylesheet" href="../social.css" />
+<style>
+  .canvas { padding: 0; align-items: center; justify-content: center; }
+  /* Instagram crops to a circle: keep everything inside the middle ~80% */
+  .ring { width: 860px; height: 860px; border-radius: 50%; display: grid; place-items: center; background: var(--pm-cream); border: 14px solid var(--pm-teal-900); box-shadow: 0 0 0 26px var(--pm-pink-400), 0 0 0 40px var(--pm-sun-300); }
+  .ring img { width: 520px; translate: 0 18px; filter: drop-shadow(0 16px 0 var(--pm-teal-900)); }
+  .alt { background: var(--pm-sunset); }
+  .alt .ring { background: var(--pm-teal-600); box-shadow: none; border-color: var(--pm-teal-900); }
+</style>
+</head>
+<body>
+<div class="gallery">
+  <!-- 1 · Main profile picture (teal background, cream disc) -->
+  <section class="canvas square teal"><div class="ring"><img src="../../frontend/assets/favicon.svg" alt="PawMap"></div></section>
+  <!-- 2 · Alternate (sunset background, teal disc) for campaigns -->
+  <section class="canvas square alt"><div class="ring"><img src="../../frontend/assets/favicon.svg" alt="PawMap"></div></section>
+</div>
+<script src="../render-helper.js"></script>
+</body>
+</html>

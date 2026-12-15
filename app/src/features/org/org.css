@@ -1,0 +1,59 @@
+/* Organisation screens. Tokens only, so day and night themes both work. */
+
+.pm-org-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pm-space-3); margin-bottom: var(--pm-space-4); }
+.pm-org-header__name { margin: 0; }
+.pm-org-header__meta { display: flex; flex-wrap: wrap; gap: var(--pm-space-2); align-items: center; }
+
+.pm-case-row { align-items: flex-start; flex-wrap: wrap; }
+.pm-case-row__actions { display: flex; flex-wrap: wrap; gap: var(--pm-space-2); width: 100%; }
+@media (min-width: 720px) {
+  .pm-case-row { flex-wrap: nowrap; align-items: center; }
+  .pm-case-row__actions { width: auto; flex: none; }
+}
+.pm-case-row .pm-row__title a { color: inherit; text-decoration: none; }
+.pm-case-row .pm-row__title a:hover { text-decoration: underline; }
+.pm-row__icon[data-family='urgent'] { background: var(--pm-status-urgent-solid); }
+.pm-row__icon[data-family='sighting'] { background: var(--pm-status-sighting-solid); }
+.pm-row__icon[data-family='litter'] { background: var(--pm-status-litter-solid); }
+.pm-row__icon[data-family='evidence'] { background: var(--pm-status-evidence-solid); }
+.pm-row__icon[data-family='lost'] { background: var(--pm-status-lost-solid); }
+.pm-row__icon[data-family='found'] { background: var(--pm-status-found-solid); }
+.pm-row__icon[data-family='resolved'] { background: var(--pm-status-resolved-solid); }
+
+.pm-rank-pin {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--pm-accent); color: var(--pm-accent-on); border: var(--pm-border) solid var(--pm-outline);
+  font: 700 var(--pm-text-sm) var(--pm-font-display); box-shadow: var(--pm-lift-1); cursor: pointer;
+}
+.pm-rank-pin[data-top='true'] { background: var(--pm-status-urgent-solid); color: var(--pm-ink); }
+.pm-rank { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--pm-outline); background: var(--pm-accent-soft); font: 700 var(--pm-text-md) var(--pm-font-display); }
+
+.pm-log-grid { display: grid; grid-template-columns: 1fr; gap: var(--pm-space-3); }
+@media (min-width: 560px) { .pm-log-grid { grid-template-columns: repeat(3, 1fr); } }
+.pm-log-btn {
+  min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--pm-radius-sticker); border: var(--pm-border) solid var(--pm-outline); box-shadow: var(--pm-lift-2);
+  font: 700 var(--pm-text-xl) / 1.1 var(--pm-font-display); color: var(--pm-ink); cursor: pointer;
+}
+.pm-log-btn small { font: 600 var(--pm-text-sm) var(--pm-font-body); }
+.pm-log-btn .pm-icon { --pm-icon-size: 28px; }
+.pm-log-btn:active { transform: translateY(3px); box-shadow: var(--pm-lift-1); }
+.pm-log-btn:disabled { opacity: 0.6; cursor: progress; }
+.pm-log-btn:focus-visible { outline: 3px solid var(--pm-focus); outline-offset: 2px; }
+.pm-log-btn[data-k='vaccinated'] { background: var(--pm-status-resolved-solid); }
+.pm-log-btn[data-k='neutered'] { background: var(--pm-status-litter-solid); }
+.pm-log-btn[data-k='treated'] { background: var(--pm-status-sighting-solid); }
+
+.pm-chart { width: 100%; height: 260px; }
+.pm-chart-card h3 { margin-bottom: var(--pm-space-2); }
+
+.pm-range { width: 100%; accent-color: var(--pm-accent-strong); min-height: var(--pm-tap); }
+.pm-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--pm-space-2); }
+
+.pm-report-sheet { background: var(--pm-surface); }
+.pm-story { display: grid; gap: var(--pm-space-3); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .pm-story { grid-template-columns: 160px 1fr; } }
+
+.pm-evidence-banner { border-style: dashed; }
+.pm-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--pm-text-sm); }

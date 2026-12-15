@@ -1,0 +1,67 @@
+/* Community, places, patch and survey screens. Tokens only. */
+
+.pm-you-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--pm-accent); border: 3px solid var(--pm-surface);
+  box-shadow: 0 0 0 2px var(--pm-outline);
+}
+
+/* Filter chips: pm-tabs buttons that can be pressed */
+.pm-filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.pm-filter-chips button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--pm-tap);
+  padding: 6px 14px; border-radius: var(--pm-radius-pill); cursor: pointer;
+  border: 2px solid var(--pm-outline-soft); background: var(--pm-surface); color: var(--pm-text);
+  font: 700 var(--pm-text-sm) var(--pm-font-body);
+}
+.pm-filter-chips button[aria-pressed='true'] { background: var(--pm-accent); color: var(--pm-accent-on); border-color: var(--pm-outline); }
+.pm-filter-chips button:focus-visible { outline: 3px solid var(--pm-focus); outline-offset: 2px; }
+
+/* Leaderboard rows */
+.pm-rank {
+  display: grid; place-items: center; flex: none; min-width: 40px; height: 40px; padding: 0 6px;
+  border-radius: 12px; border: 2px solid var(--pm-outline); background: var(--pm-surface-sunk);
+  font: 700 var(--pm-text-md) var(--pm-font-display);
+}
+.pm-row.is-me { border-color: var(--pm-outline); background: var(--pm-accent-wash); box-shadow: var(--pm-lift-1); }
+.pm-row.is-me .pm-rank { background: var(--pm-accent-2); color: var(--pm-ink); }
+.pm-row__score { font: 700 var(--pm-text-lg) var(--pm-font-display); white-space: nowrap; }
+.pm-gain { color: var(--pm-status-found-fg); font-weight: 800; white-space: nowrap; }
+
+/* Rows that need actions under them */
+.pm-row--stack { flex-direction: column; align-items: stretch; }
+.pm-row__top { display: flex; gap: var(--pm-space-3); align-items: center; }
+
+/* Small illustrations in the survey lesson */
+.pm-illus {
+  display: grid; place-items: center; width: 96px; height: 96px; flex: none;
+  border-radius: var(--pm-radius-md); border: 2px solid var(--pm-outline); background: var(--pm-accent-wash);
+}
+.pm-illus svg { width: 76px; height: 76px; }
+.pm-illus .pm-illus__fill { fill: var(--pm-sun-200); stroke: var(--pm-outline); stroke-width: 3; stroke-linejoin: round; }
+.pm-illus .pm-illus__mark { fill: var(--pm-accent-2); stroke: var(--pm-outline); stroke-width: 3; }
+.pm-illus .pm-illus__line { fill: none; stroke: var(--pm-outline); stroke-width: 3; stroke-linecap: round; }
+.pm-lesson { display: flex; gap: var(--pm-space-4); align-items: flex-start; }
+
+/* Body condition scale */
+.pm-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.pm-scale button {
+  min-height: var(--pm-tap); padding: 4px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--pm-outline-soft); background: var(--pm-surface); color: var(--pm-text);
+  font: 700 var(--pm-text-xs) / 1.15 var(--pm-font-body);
+}
+.pm-scale button b { display: block; font: 700 var(--pm-text-lg) var(--pm-font-display); }
+.pm-scale button[aria-pressed='true'] { background: var(--pm-accent); color: var(--pm-accent-on); border-color: var(--pm-outline); }
+
+/* Live walk */
+.pm-walk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pm-space-2); }
+.pm-walk-stats .pm-stat { padding: var(--pm-space-2) var(--pm-space-3); }
+.pm-walk-stats .pm-stat__value { font-size: var(--pm-text-xl); }
+.pm-gps { display: inline-flex; align-items: center; gap: 6px; font-size: var(--pm-text-sm); font-weight: 700; }
+.pm-gps::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--pm-status-found-solid); border: 2px solid var(--pm-outline); }
+.pm-gps[data-state='weak']::before { background: var(--pm-status-sighting-solid); }
+.pm-gps[data-state='none']::before { background: var(--pm-status-injured-solid); }
+.pm-quiz-option { display: flex; gap: var(--pm-space-3); align-items: center; min-height: var(--pm-tap); cursor: pointer; }
+.pm-quiz-option input { width: 20px; height: 20px; flex: none; }
+.pm-thumb { width: 56px; height: 56px; flex: none; border-radius: 12px; overflow: hidden; border: 2px solid var(--pm-outline); background: var(--pm-surface-sunk); }
+.pm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }

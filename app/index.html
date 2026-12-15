@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-pm-splash>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05616e" />
+    <meta name="description" content="PawMap turns sightings of street animals into help for the animal and evidence for safer streets." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>PawMap</title>
+    <script>
+      // Day (light) is the default. Night only when the person picked it, applied before paint.
+      try {
+        var t = localStorage.getItem('pm-theme') || 'day';
+        if (t === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        if (sessionStorage.getItem('pm-splashed')) document.documentElement.removeAttribute('data-pm-splash');
+        sessionStorage.setItem('pm-splashed', '1');
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/design/css/pawmap-tokens.css" />
+    <link rel="stylesheet" href="/design/css/pawmap-components.css" />
+    <link rel="stylesheet" href="/design/css/pawmap-motion.css" />
+    <script src="/design/pawmap-motion.js"></script>
+  </head>
+  <body class="pm-root">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
