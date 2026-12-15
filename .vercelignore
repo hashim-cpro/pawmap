@@ -1,0 +1,12 @@
+# Never upload secrets or local-only files to Vercel
+.env
+.env.*
+!app/.env.example
+**/.env.local
+.DS_Store
+.claude/
+# Not needed to build the app
+brand/instagram/
+backend/
+*.md
+!app/**/*.md
