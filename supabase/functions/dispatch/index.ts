@@ -7,8 +7,9 @@
 //
 // Flow: read VAPID keys + secret from Vault (get_push_config, service role
 // only) -> claim_push_batch() marks notifications as pushed and returns one
-// row per device -> send each with web-push -> drop subscriptions the push
-// service says are gone (404/410).
+// row per device -> send each with web-push (browsers) or the Expo push API
+// (the iOS/Android app, whose endpoint is an "ExponentPushToken[...]") ->
+// drop subscriptions the push service says are gone (404/410, DeviceNotRegistered).
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3.6.7'
 
@@ -60,8 +61,12 @@ Deno.serve(async (req) => {
   let gone = 0
   let failed = 0
 
+  const isExpo = (r: PushRow) => r.endpoint.startsWith('ExponentPushToken[') || r.endpoint.startsWith('ExpoPushToken[')
+  const web = batch.filter((r) => !isExpo(r))
+  const phones = batch.filter(isExpo)
+
   await Promise.all(
-    batch.map(async (r) => {
+    web.map(async (r) => {
       const payload = JSON.stringify({
         title: r.title,
         body: r.body ?? '',
@@ -87,6 +92,45 @@ Deno.serve(async (req) => {
       }
     }),
   )
+
+  // Expo accepts up to 100 messages per request.
+  for (let i = 0; i < phones.length; i += 100) {
+    const chunk = phones.slice(i, i + 100)
+    try {
+      const res = await fetch('https://exp.host/--/api/v2/push/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(
+          chunk.map((r) => ({
+            to: r.endpoint,
+            title: r.title,
+            body: r.body ?? '',
+            data: { link: r.link ?? '/inbox' },
+            ttl: 60 * 60 * 24,
+            channelId: 'default',
+          })),
+        ),
+      })
+      const out = await res.json()
+      const tickets = (out?.data ?? []) as { status: string; details?: { error?: string }; message?: string }[]
+      await Promise.all(
+        chunk.map(async (r, j) => {
+          const t = tickets[j]
+          if (t?.status === 'ok') sent++
+          else if (t?.details?.error === 'DeviceNotRegistered') {
+            gone++
+            await supabase.rpc('drop_push_subscription', { ep: r.endpoint })
+          } else {
+            failed++
+            console.error('expo push failed', t?.details?.error, t?.message)
+          }
+        }),
+      )
+    } catch (err) {
+      failed += chunk.length
+      console.error('expo push request failed', (err as Error)?.message)
+    }
+  }
 
   // The notification stays in the in-app inbox either way; a failed push is not retried.
   return json({ claimed: batch.length, sent, gone, failed })
